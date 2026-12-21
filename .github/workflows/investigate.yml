@@ -1,11 +1,14 @@
 name: Forecast Investigator
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/investigate.yml']
 permissions:
   contents: read
 concurrency: pactflix-investigator
 jobs:
   investigate:
-    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    if: github.event.before == '5d82dbe6fefd28dba9c915e897ff5ad3f0ff2f5a' && github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
