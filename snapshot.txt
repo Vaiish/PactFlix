@@ -1,0 +1,9 @@
+PactFlix v1
+Commit 84181767dbe20f52e7ceddb141f0f5fb453c0dcc
+Frozen 2026-12-21T15:56:30-06:00
+Primary metric: paired MAE over all eight planned weeks.
+
+990f8a5fd2e57c69201675683e7a3fc50bc4e020bfc3261e51cc204928cdeb54  PactFlix.bundle
+5d1a8fcc4a7922a95ab931f10fc88ba892181f02f3f140ea64e6bf48474a85bc  PactFlix.zip
+0221ea1094bedb43c2d0bc77ebc19db30ab246c77d82016bce27f1a8a3397bac  weights.json
+6762b41f18cd45160e20209d731364b0190331d85bd4bcb123c6d01b3d2c3457  prospective.csv
