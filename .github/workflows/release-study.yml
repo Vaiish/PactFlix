@@ -1,0 +1,38 @@
+name: Release interval study
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        description: Choose a stage. Backtest authorizes execution. Accept saves a separate research version.
+        required: true
+        options: [propose, backtest, accept, reject]
+      reference:
+        description: Previous run ID from the study page. Leave blank for propose.
+        type: string
+        required: false
+permissions:
+  contents: write
+concurrency: release-interval-study
+jobs:
+  study:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s experiments
+      - name: Perform only the requested stage
+        env:
+          ACTION: ${{ inputs.action }}
+          REFERENCE: ${{ inputs.reference }}
+          OPENAI_API_KEY: ${{ inputs.action == 'propose' && secrets.OPENAI_API_KEY || '' }}
+        run: python3 experiments/lab.py
+      - name: Publish study record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/state.json
+          if test -f experiments/versions/release-v1.json; then git add experiments/versions/release-v1.json; fi
+          git commit -m "Record release interval study run $GITHUB_RUN_ID"
+          git push origin HEAD:main
