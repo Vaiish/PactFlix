@@ -1,1 +1,14 @@
-{"stage":"ready","protocol":"release-v1"}
+{
+  "stage": "proposed",
+  "protocol": "release-v1",
+  "choice": "release_intervals",
+  "history": [
+    {
+      "action": "propose",
+      "run": "50948094769",
+      "actor": "Vaiish",
+      "commit": "c797f4a5beeb76e1d22222d2a4cef6bf847a78c2"
+    }
+  ],
+  "run": "50948094769"
+}
