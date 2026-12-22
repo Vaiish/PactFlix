@@ -1,5 +1,5 @@
 {
-  "stage": "review",
+  "stage": "rejected",
   "protocol": "release-v1",
   "choice": "release_intervals",
   "history": [
@@ -14,9 +14,15 @@
       "run": "50948417033",
       "actor": "Vaiish",
       "commit": "2dee468caa42458136c82d803bf4012138b6b4dc"
+    },
+    {
+      "action": "reject",
+      "run": "50948610967",
+      "actor": "Vaiish",
+      "commit": "40baa80803a5c68880a8e5e629b6f90e5303e7a8"
     }
   ],
-  "run": "50948417033",
+  "run": "50948610967",
   "result": {
     "n": 6,
     "baseline": [
